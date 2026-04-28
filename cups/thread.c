@@ -153,7 +153,8 @@ _cupsRWUnlock(_cups_rwlock_t *rwlock)	/* I - Reader/writer lock */
 void
 _cupsThreadCancel(_cups_thread_t thread)/* I - Thread ID */
 {
-  pthread_cancel(thread);
+  /* Android doesn't have a pthread_cancel implementation. */
+  /* pthread_cancel(thread); */
 }
 
 
