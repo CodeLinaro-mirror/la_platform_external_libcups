@@ -1,0 +1,30 @@
+From 5224e481440a5c3540e74559711357adc568256a Mon Sep 17 00:00:00 2001
+From: Nathan Muggli <nmuggli@google.com>
+Date: Tue, 28 Apr 2026 09:34:15 -0600
+Subject: [PATCH] Comment out pthread_cancel
+
+_cupsThreadCancel calls this, but _cupsThreadCancel isn't used anywhere.
+This allows pthreads to be enabled.
+
+Bug: 503883989
+---
+ cups/thread.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/cups/thread.c b/cups/thread.c
+index fcab9382..a8ad8ec9 100644
+--- a/cups/thread.c
++++ b/cups/thread.c
+@@ -153,7 +153,8 @@ _cupsRWUnlock(_cups_rwlock_t *rwlock)	/* I - Reader/writer lock */
+ void
+ _cupsThreadCancel(_cups_thread_t thread)/* I - Thread ID */
+ {
+-  pthread_cancel(thread);
++  /* Android doesn't have a pthread_cancel implementation. */
++  /* pthread_cancel(thread); */
+ }
+ 
+ 
+-- 
+2.54.0.545.g6539524ca2-goog
+

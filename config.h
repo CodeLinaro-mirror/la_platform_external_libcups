@@ -53,7 +53,7 @@
 #define HAVE_HSTRERROR 1
 #undef HAVE_RES_INIT
 #define HAVE_RESOLV_H 1
-#undef HAVE_PTHREAD_H
+#define HAVE_PTHREAD_H 1
 #define CUPS_DEFAULT_GSSSERVICENAME "host"
 #define HAVE_POLL 1
 #define CUPS_RAND() random()
